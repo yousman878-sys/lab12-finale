@@ -1,0 +1,409 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<properties xmlns="http://realestate.lab12.edu/2026">
+    <property>
+        <id>93300284</id>
+        <title>Immeuble R+4 Centre Urbain</title>
+        <description>Immeuble mixte commerce/habitation avec fort potentiel locatif.</description>
+        <type>Immeuble</type>
+        <status>à vendre</status>
+        <price>
+            <amount>120000000</amount>
+            <currency>DZD</currency>
+        </price>
+        <location>
+            <street>Boulevard Emir 45</street>
+            <city>Oran</city>
+            <zipCode>31000</zipCode>
+            <province>Oran</province>
+            <country>Algérie</country>
+            <latitude>35.698</latitude>
+            <longitude>-0.634</longitude>
+        </location>
+        <details>
+            <surface>1400</surface>
+            <landArea>520</landArea>
+            <rooms>16</rooms>
+            <bathrooms>8</bathrooms>
+            <kitchens>8</kitchens>
+            <floors>5</floors>
+            <yearBuilt>2008</yearBuilt>
+            <condition>Rénové</condition>
+        </details>
+        <features>
+            <feature>Parking</feature>
+            <feature>Internet</feature>
+            <feature>Ascenseur</feature>
+        </features>
+        <contact>
+            <name>Yacine Promotion</name>
+            <email>contact@yacine-promo.dz</email>
+            <phone>+213 41 556 7788</phone>
+            <agentType>Agent immobilier</agentType>
+        </contact>
+        <dateAdded>2026-04-26</dateAdded>
+        <images>
+            <image>{"filename": "immeuble_moderne.jpg", "alt": "Immeuble moderne"}</image>
+        </images>
+    </property>
+    <property>
+        <id>4a1f9d20</id>
+        <title>Appartement Vue Mer Residence Calme</title>
+        <description>Appartement moderne avec balcon, belle luminosite et acces rapide au centre-ville.</description>
+        <type>Appartement</type>
+        <status>à vendre</status>
+        <price>
+            <amount>24800000</amount>
+            <currency>DZD</currency>
+        </price>
+        <location>
+            <street>Cite El Bahia 21</street>
+            <city>Annaba</city>
+            <zipCode>23000</zipCode>
+            <province>Annaba</province>
+            <country>Algérie</country>
+            <latitude>36.901</latitude>
+            <longitude>7.756</longitude>
+        </location>
+        <details>
+            <surface>126</surface>
+            <rooms>4</rooms>
+            <bathrooms>2</bathrooms>
+            <kitchens>1</kitchens>
+            <floors>8</floors>
+            <yearBuilt>2020</yearBuilt>
+            <condition>Très bon</condition>
+        </details>
+        <features>
+            <feature>Balcon</feature>
+            <feature>Ascenseur</feature>
+            <feature>Internet</feature>
+        </features>
+        <contact>
+            <name>Lina Bensalem</name>
+            <email>lina.bensalem@habitat.dz</email>
+            <phone>+213 38 554 2100</phone>
+            <agentType>Agence</agentType>
+        </contact>
+        <dateAdded>2026-04-26</dateAdded>
+        <images>
+            <image>{"filename": "appartement_interieur.jpg", "alt": "Appartement interieur moderne"}</image>
+        </images>
+    </property>
+    <property>
+        <id>6c3e2b91</id>
+        <title>Bureau Open Space Tech Park</title>
+        <description>Espace de travail premium avec salle de reunion, fibre et parking securise.</description>
+        <type>Bureau</type>
+        <status>à louer</status>
+        <price>
+            <amount>310000</amount>
+            <currency>DZD</currency>
+        </price>
+        <location>
+            <street>Parc Technologique 4</street>
+            <city>Alger</city>
+            <zipCode>16000</zipCode>
+            <province>Alger</province>
+            <country>Algérie</country>
+            <latitude>36.753</latitude>
+            <longitude>3.058</longitude>
+        </location>
+        <details>
+            <surface>210</surface>
+            <rooms>6</rooms>
+            <bathrooms>2</bathrooms>
+            <kitchens>1</kitchens>
+            <floors>11</floors>
+            <yearBuilt>2021</yearBuilt>
+            <condition>Neuf</condition>
+        </details>
+        <features>
+            <feature>Parking</feature>
+            <feature>Climatisation</feature>
+            <feature>Internet</feature>
+            <feature>Sécurité 24/7</feature>
+        </features>
+        <contact>
+            <name>Nord Offices</name>
+            <email>contact@nordoffices.dz</email>
+            <phone>+213 21 880 4455</phone>
+            <agentType>Agent immobilier</agentType>
+        </contact>
+        <dateAdded>2026-04-26</dateAdded>
+        <images>
+            <image>{"filename": "bureau_moderne.jpg", "alt": "Bureau moderne equipe"}</image>
+            <image>{"filename": "bureau_openspace.jpg", "alt": "Open space lumineux"}</image>
+        </images>
+    </property>
+    <property>
+        <id>8d7f1042</id>
+        <title>Terrain Constructible Zone Residentielle</title>
+        <description>Terrain plat avec viabilisation a proximite, ideal pour projet de villa ou petite promotion.</description>
+        <type>Terrain</type>
+        <status>à vendre</status>
+        <price>
+            <amount>9800000</amount>
+            <currency>DZD</currency>
+        </price>
+        <location>
+            <street>Lotissement Les Vergers</street>
+            <city>Blida</city>
+            <zipCode>09000</zipCode>
+            <province>Blida</province>
+            <country>Algérie</country>
+            <latitude>36.471</latitude>
+            <longitude>2.829</longitude>
+        </location>
+        <details>
+            <surface>540</surface>
+            <landArea>540</landArea>
+            <rooms>1</rooms>
+            <bathrooms>1</bathrooms>
+            <kitchens>1</kitchens>
+            <condition>Bon</condition>
+        </details>
+        <features>
+            <feature>Parking</feature>
+            <feature>Internet</feature>
+        </features>
+        <contact>
+            <name>Hakim Promotions</name>
+            <email>hakim.promotions@foncier.dz</email>
+            <phone>+213 25 770 1188</phone>
+            <agentType>Agence</agentType>
+        </contact>
+        <dateAdded>2026-04-26</dateAdded>
+        <images>
+            <image>{"filename": "terrain_constructible.jpg", "alt": "Terrain constructible"}</image>
+        </images>
+    </property>
+    <property>
+        <id>f231ac77</id>
+        <title>Villa Piscine Privative Haut Standing</title>
+        <description>Villa recente avec grand sejour, piscine et terrasse panoramique dans un quartier securise.</description>
+        <type>Villa</type>
+        <status>à vendre</status>
+        <price>
+            <amount>67000000</amount>
+            <currency>DZD</currency>
+        </price>
+        <location>
+            <street>Chemin des Pins 5</street>
+            <city>Tipaza</city>
+            <zipCode>42000</zipCode>
+            <province>Tipaza</province>
+            <country>Algérie</country>
+            <latitude>36.590</latitude>
+            <longitude>2.449</longitude>
+        </location>
+        <details>
+            <surface>340</surface>
+            <landArea>680</landArea>
+            <rooms>7</rooms>
+            <bathrooms>4</bathrooms>
+            <kitchens>2</kitchens>
+            <floors>2</floors>
+            <yearBuilt>2023</yearBuilt>
+            <condition>Neuf</condition>
+        </details>
+        <features>
+            <feature>Piscine</feature>
+            <feature>Jardin</feature>
+            <feature>Terrasse</feature>
+            <feature>Parking</feature>
+            <feature>Sécurité 24/7</feature>
+        </features>
+        <contact>
+            <name>Sarah Immo Prestige</name>
+            <email>sarah@prestigeimmo.dz</email>
+            <phone>+213 24 611 9001</phone>
+            <agentType>Agent immobilier</agentType>
+        </contact>
+        <dateAdded>2026-04-26</dateAdded>
+        <images>
+            <image>{"filename": "villa_piscine.jpg", "alt": "Villa avec piscine"}</image>
+        </images>
+    </property>
+    <property>
+        <id>b28c7586</id>
+        <title>Commerce Angle Grande Visibilite</title>
+        <description>Local commercial en angle, facade vitree, ideal franchise.</description>
+        <type>Commerce</type>
+        <status>à louer</status>
+        <price>
+            <amount>220000</amount>
+            <currency>DZD</currency>
+        </price>
+        <location>
+            <street>Avenue des Freres 88</street>
+            <city>Sétif</city>
+            <zipCode>19000</zipCode>
+            <province>Sétif</province>
+            <country>Algérie</country>
+            <latitude>36.191</latitude>
+            <longitude>5.413</longitude>
+        </location>
+        <details>
+            <surface>180</surface>
+            <rooms>3</rooms>
+            <bathrooms>1</bathrooms>
+            <kitchens>1</kitchens>
+            <floors>1</floors>
+            <yearBuilt>2016</yearBuilt>
+            <condition>Très bon</condition>
+        </details>
+        <features>
+            <feature>Climatisation</feature>
+            <feature>Internet</feature>
+        </features>
+        <contact>
+            <name>Nadia Benchikha</name>
+            <email>nadia.b@procom.dz</email>
+            <phone>+213 36 998 1100</phone>
+            <agentType>Propriétaire</agentType>
+        </contact>
+        <dateAdded>2026-04-26</dateAdded>
+        <images>
+            <image>{"filename": "commerce_local.jpg", "alt": "Local commercial"}</image>
+            <image>{"filename": "commerce_vitrine.jpg", "alt": "Vitrine commerciale"}</image>
+        </images>
+    </property>
+    <property>
+        <id>17ec28c9</id>
+        <title>Studio Etudiant Proche Universite</title>
+        <description>Studio meuble, ideal etudiants, quartier calme et transport accessible.</description>
+        <type>Studio</type>
+        <status>à louer</status>
+        <price>
+            <amount>32000</amount>
+            <currency>DZD</currency>
+        </price>
+        <location>
+            <street>Rue des Campus 12</street>
+            <city>Constantine</city>
+            <zipCode>25000</zipCode>
+            <province>Constantine</province>
+            <country>Algérie</country>
+            <latitude>36.365</latitude>
+            <longitude>6.614</longitude>
+        </location>
+        <details>
+            <surface>38</surface>
+            <rooms>1</rooms>
+            <bathrooms>1</bathrooms>
+            <kitchens>1</kitchens>
+            <floors>3</floors>
+            <yearBuilt>2019</yearBuilt>
+            <condition>Bon</condition>
+        </details>
+        <features>
+            <feature>Internet</feature>
+            <feature>Chauffage</feature>
+            <feature>Sécurité 24/7</feature>
+        </features>
+        <contact>
+            <name>Sami Khelifi</name>
+            <email>sami.khelifi@immo.dz</email>
+            <phone>+213 31 112 2334</phone>
+            <agentType>Agence</agentType>
+        </contact>
+        <dateAdded>2026-04-26</dateAdded>
+        <images>
+            <image>{"filename": "studio_etudiant.jpg", "alt": "Studio meublé étudiant"}</image>
+            <image>{"filename": "studio_moderne.jpg", "alt": "Studio moderne"}</image>
+        </images>
+    </property>
+    <property>
+        <id>169a9374</id>
+        <title>APRTEMENT 31</title>
+        <description>1</description>
+        <type>Appartement</type>
+        <status>en construction</status>
+        <price>
+            <amount>2000000</amount>
+            <currency>DZD</currency>
+        </price>
+        <location>
+            <street>Lotissement El Wiam 7</street>
+            <city>Tlemcen</city>
+            <zipCode>13000</zipCode>
+            <province>Tlemcen</province>
+            <country>Algérie</country>
+            <latitude>0</latitude>
+            <longitude>0</longitude>
+        </location>
+        <details>
+            <surface>170</surface>
+            <landArea>320</landArea>
+            <rooms>1</rooms>
+            <bathrooms>1</bathrooms>
+            <kitchens>1</kitchens>
+            <floors>1</floors>
+            <yearBuilt>2012</yearBuilt>
+            <condition>Neuf</condition>
+        </details>
+        <features>
+            <feature>Jardin</feature>
+            <feature>Balcon</feature>
+            <feature>Sécurité 24/7</feature>
+            <feature>Piscine</feature>
+        </features>
+        <contact>
+            <name>Amel Zerrouki</name>
+            <email>amel.z@homeplus.dz</email>
+            <phone>+213 43 223 1144</phone>
+            <agentType>Agence</agentType>
+        </contact>
+        <dateAdded>2026-04-26</dateAdded>
+        <images>
+            <image>{"filename": "20260426_151335_442441_OIP.jpg", "alt": "OIP.jpg"}</image>
+            <image>{"filename": "20260426_151335_447156_appartement_a_louer_centre_ville_facade.jpg", "alt": "appartement_a_louer_centre_ville_facade.jpg"}</image>
+        </images>
+    </property>
+    <property>
+        <id>b89bb515</id>
+        <title>Maison Plain-Pied Jardin</title>
+        <description>Maison lumineuse avec jardin et garage, quartier residentiel.</description>
+        <type>Maison</type>
+        <status>à vendre</status>
+        <price>
+            <amount>18500000</amount>
+            <currency>DZD</currency>
+        </price>
+        <location>
+            <street>Lotissement El Wiam 7</street>
+            <city>Tlemcen</city>
+            <zipCode>13000</zipCode>
+            <province>Tlemcen</province>
+            <country>Algérie</country>
+            <latitude>0</latitude>
+            <longitude>0</longitude>
+        </location>
+        <details>
+            <surface>170</surface>
+            <landArea>320</landArea>
+            <rooms>4</rooms>
+            <bathrooms>2</bathrooms>
+            <kitchens>1</kitchens>
+            <floors>1</floors>
+            <yearBuilt>2012</yearBuilt>
+            <condition>Bon</condition>
+        </details>
+        <features>
+            <feature>Parking</feature>
+            <feature>Jardin</feature>
+            <feature>Terrasse</feature>
+        </features>
+        <contact>
+            <name>Amel Zerrouki</name>
+            <email>amel.z@homeplus.dz</email>
+            <phone>+213 43 223 1144</phone>
+            <agentType>Agence</agentType>
+        </contact>
+        <dateAdded>2026-04-26</dateAdded>
+        <images>
+            <image>{"filename": "maison_familiale.jpg", "alt": "Maison familiale"}</image>
+            <image>{"filename": "maison_jardin.jpg", "alt": "Maison avec jardin"}</image>
+        </images>
+    </property>
+</properties>

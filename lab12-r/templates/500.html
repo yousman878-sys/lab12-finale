@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Erreur Serveur - Portail Immobilier{% endblock %}
+
+{% block content %}
+<div class="error-page">
+    <h2>500 - Erreur Serveur</h2>
+    <p>Désolé, quelque chose s'est mal passé. Veuillez réessayer plus tard.</p>
+    <a href="{{ url_for('index') }}" class="btn btn-primary">Retour à l'accueil</a>
+</div>
+{% endblock %}

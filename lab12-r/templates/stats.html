@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Statistiques - Portail Immobilier{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>📊 Statistiques et Analyses</h2>
+</div>
+
+<div class="stats-container">
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Total de biens</h3>
+            <p class="stat-value">{{ stats.total }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Prix moyen</h3>
+            <p class="stat-value">{{ "{:,.0f}".format(stats.avg_price) }} DZD</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Surface moyenne</h3>
+            <p class="stat-value">{{ "%.1f"|format(stats.avg_surface) }} m²</p>
+        </div>
+    </div>
+
+    <div class="stats-section">
+        <h3>Biens par Type</h3>
+        <div class="stats-list">
+            {% if stats.by_type %}
+                {% for ptype, count in stats.by_type|items|sort(attribute='1', reverse=True) %}
+                    <div class="stat-item">
+                        <span class="stat-label">{{ ptype }}</span>
+                        <div class="stat-bar">
+                            <div class="stat-bar-fill" style="width: {{ (count / stats.total * 100)|int }}%">
+                                {{ count }}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>Aucune donnée disponible</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="stats-section">
+        <h3>Biens par Statut</h3>
+        <div class="stats-list">
+            {% if stats.by_status %}
+                {% for status, count in stats.by_status|items|sort(attribute='1', reverse=True) %}
+                    <div class="stat-item">
+                        <span class="stat-label">{{ status }}</span>
+                        <div class="stat-bar">
+                            <div class="stat-bar-fill" style="width: {{ (count / stats.total * 100)|int }}%">
+                                {{ count }}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>Aucune donnée disponible</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

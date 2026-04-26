@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche Technique - {{ prop.title }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        /* En-tête */
+        .header {
+            border-bottom: 3px solid #0066cc;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            color: #0066cc;
+            margin-bottom: 10px;
+        }
+        
+        .header-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .location {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+        
+        .status-à-vendre { background: #d4edda; color: #155724; }
+        .status-vendu { background: #f8d7da; color: #721c24; }
+        .status-à-louer { background: #cfe2ff; color: #084298; }
+        .status-loué { background: #e2e3e5; color: #383d41; }
+        .status-en-construction { background: #fff3cd; color: #856404; }
+        
+        /* Prix */
+        .price-section {
+            background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .big-price {
+            display: block;
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .price-type {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        /* Grille de détails */
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .detail-card {
+            border-left: 4px solid #0066cc;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 4px;
+        }
+        
+        .detail-card strong {
+            display: block;
+            color: #0066cc;
+            margin-bottom: 8px;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+        
+        .detail-card .value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .detail-card .unit {
+            font-size: 14px;
+            color: #666;
+            margin-left: 5px;
+        }
+        
+        /* Section */
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #0066cc;
+            border-bottom: 2px solid #0066cc;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .description {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 4px;
+            line-height: 1.8;
+        }
+        
+        /* Équipements */
+        .features-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        .feature-badge {
+            background: #e8f4f8;
+            border-left: 3px solid #0066cc;
+            padding: 10px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #0066cc;
+            font-weight: 500;
+        }
+        
+        /* Contact */
+        .contact-box {
+            background: #f0f8ff;
+            border: 2px solid #0066cc;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .contact-item {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: start;
+        }
+        
+        .contact-item strong {
+            color: #0066cc;
+            min-width: 100px;
+        }
+        
+        .contact-item a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+        
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Footer */
+        .footer {
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+            margin-top: 30px;
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+        }
+        
+        /* Boutons */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: #0066cc;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #0052a3;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        /* Impression */
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .container {
+                box-shadow: none;
+                margin: 0;
+                padding: 0;
+            }
+            
+            .action-buttons {
+                display: none;
+            }
+            
+            .footer {
+                display: none;
+            }
+        }
+        
+        /* Mobile */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 22px;
+            }
+            
+            .big-price {
+                font-size: 28px;
+            }
+            
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- En-tête -->
+        <div class="header">
+            <h1>📋 FICHE TECHNIQUE</h1>
+            <div class="header-meta">
+                <div>
+                    <h2 style="font-size: 22px; margin-bottom: 5px;">{{ prop.title }}</h2>
+                    <p class="location">📍 {{ prop.location.street }}, {{ prop.location.city }} {{ prop.location.zipCode }}</p>
+                </div>
+                <span class="status-badge status-{{ prop.status.replace(' ', '-').replace('/', '-') }}">
+                    {{ prop.status }}
+                </span>
+            </div>
+        </div>
+        
+        <!-- Prix -->
+        <div class="price-section">
+            <span class="big-price">{{ "{:,.0f}".format(prop.price.amount|float) }} DZD</span>
+            <span class="price-type">{{ prop.type }} - Ajouté le {{ prop.dateAdded }}</span>
+        </div>
+
+        <!-- Images -->
+        {% if prop.images and prop.images|length > 0 %}
+            <div class="section">
+                <div class="section-title">📸 Images du Bien</div>
+                <div class="image-gallery-print">
+                    {% for image in prop.images %}
+                        <div class="print-image-item">
+                            <img src="{{ url_for('static', filename='uploads/' + image.filename) }}" alt="{{ image.alt or 'Image du bien' }}" class="print-image">
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- Caractéristiques principales -->
+        <div class="details-grid">
+            <div class="detail-card">
+                <strong>📐 Surface Habitable</strong>
+                <span class="value">{{ prop.details.surface }}<span class="unit">m²</span></span>
+            </div>
+            
+            {% if prop.details.landArea %}
+                <div class="detail-card">
+                    <strong>🌱 Surface du Terrain</strong>
+                    <span class="value">{{ prop.details.landArea }}<span class="unit">m²</span></span>
+                </div>
+            {% endif %}
+            
+            <div class="detail-card">
+                <strong>🚪 Pièces</strong>
+                <span class="value">{{ prop.details.rooms }}</span>
+            </div>
+            
+            <div class="detail-card">
+                <strong>🛁 Salles de Bain</strong>
+                <span class="value">{{ prop.details.bathrooms }}</span>
+            </div>
+            
+            <div class="detail-card">
+                <strong>🍳 Cuisines</strong>
+                <span class="value">{{ prop.details.kitchens }}</span>
+            </div>
+            
+            <div class="detail-card">
+                <strong>🏢 Nombre d'Étages</strong>
+                <span class="value">{{ prop.details.floors }}</span>
+            </div>
+            
+            <div class="detail-card">
+                <strong>🏗️ Année de Construction</strong>
+                <span class="value">{{ prop.details.yearBuilt }}</span>
+            </div>
+            
+            <div class="detail-card">
+                <strong>⭐ État Général</strong>
+                <span class="value">{{ prop.details.condition }}</span>
+            </div>
+        </div>
+        
+        <!-- Description -->
+        {% if prop.description %}
+            <div class="section">
+                <div class="section-title">📝 Description</div>
+                <div class="description">
+                    {{ prop.description }}
+                </div>
+            </div>
+        {% endif %}
+        
+        <!-- Localisation détaillée -->
+        <div class="section">
+            <div class="section-title">🌍 Localisation</div>
+            <div class="details-grid">
+                <div class="detail-card">
+                    <strong>Rue</strong>
+                    <span class="value" style="font-size: 16px;">{{ prop.location.street }}</span>
+                </div>
+                <div class="detail-card">
+                    <strong>Ville</strong>
+                    <span class="value" style="font-size: 16px;">{{ prop.location.city }}</span>
+                </div>
+                <div class="detail-card">
+                    <strong>Province</strong>
+                    <span class="value" style="font-size: 16px;">{{ prop.location.province }}</span>
+                </div>
+                <div class="detail-card">
+                    <strong>Code Postal</strong>
+                    <span class="value" style="font-size: 16px;">{{ prop.location.zipCode }}</span>
+                </div>
+                <div class="detail-card">
+                    <strong>Pays</strong>
+                    <span class="value" style="font-size: 16px;">{{ prop.location.country }}</span>
+                </div>
+                <div class="detail-card">
+                    <strong>Coordonnées GPS</strong>
+                    <span class="value" style="font-size: 14px;">
+                        {{ prop.location.latitude }}, {{ prop.location.longitude }}
+                    </span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Équipements -->
+        {% if prop.features and prop.features|length > 0 %}
+            <div class="section">
+                <div class="section-title">✨ Équipements & Aménagements</div>
+                <div class="features-container">
+                    {% for feature in prop.features %}
+                        <div class="feature-badge">✓ {{ feature }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+        
+        <!-- Contact -->
+        <div class="section">
+            <div class="section-title">👤 Informations de Contact</div>
+            <div class="contact-box">
+                <div class="contact-item">
+                    <strong>Nom :</strong>
+                    <span>{{ prop.contact.name }}</span>
+                </div>
+                <div class="contact-item">
+                    <strong>Type :</strong>
+                    <span>{{ prop.contact.agentType }}</span>
+                </div>
+                <div class="contact-item">
+                    <strong>Email :</strong>
+                    <a href="mailto:{{ prop.contact.email }}">{{ prop.contact.email }}</a>
+                </div>
+                <div class="contact-item">
+                    <strong>Téléphone :</strong>
+                    <a href="tel:{{ prop.contact.phone }}">{{ prop.contact.phone }}</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Actions -->
+        <div class="action-buttons">
+            <button onclick="window.print()" class="btn btn-primary">🖨️ Imprimer</button>
+            <button onclick="window.close()" class="btn btn-secondary">❌ Fermer</button>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>Fiche Technique Immobilière - Portail Immobilier Lab 12-R © 2026</p>
+            <p>Généré le {{ prop.dateAdded }}</p>
+        </div>
+    </div>
+</body>
+</html>

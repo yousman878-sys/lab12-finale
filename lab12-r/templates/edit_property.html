@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+
+{% block title %}Modifier un Bien - Portail Immobilier{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>✏️ Modifier: {{ prop.title }}</h2>
+</div>
+
+<div class="form-container">
+    <form method="POST" enctype="multipart/form-data" class="property-form">
+        <fieldset>
+            <legend>📋 Informations Générales</legend>
+            
+            <div class="form-group">
+                <label for="title">Titre du bien *</label>
+                <input type="text" id="title" name="title" value="{{ prop.title }}" required maxlength="200">
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="4">{{ prop.description }}</textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="type">Type de bien *</label>
+                    <select id="type" name="type" required>
+                        {% for t in property_types %}
+                            <option value="{{ t }}" {% if prop.type == t %}selected{% endif %}>{{ t }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Statut *</label>
+                    <select id="status" name="status" required>
+                        {% for s in statuses %}
+                            <option value="{{ s }}" {% if prop.status == s %}selected{% endif %}>{{ s }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>💰 Prix</legend>
+            <div class="form-group">
+                <label for="price">Prix (DZD) *</label>
+                <input type="number" id="price" name="price" value="{{ prop.price.amount }}" required min="0" step="0.01">
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>📍 Localisation</legend>
+            
+            <div class="form-group">
+                <label for="street">Rue *</label>
+                <input type="text" id="street" name="street" value="{{ prop.location.street }}" required maxlength="200">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="city">Ville *</label>
+                    <input type="text" id="city" name="city" value="{{ prop.location.city }}" required maxlength="100">
+                </div>
+
+                <div class="form-group">
+                    <label for="zipCode">Code Postal *</label>
+                    <input type="text" id="zipCode" name="zipCode" value="{{ prop.location.zipCode }}" required maxlength="10">
+                </div>
+
+                <div class="form-group">
+                    <label for="province">Wilaya *</label>
+                    <input type="text" id="province" name="province" value="{{ prop.location.province }}" required maxlength="100">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="country">Pays</label>
+                <input type="text" id="country" name="country" value="{{ prop.location.country }}" maxlength="100">
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>📐 Détails Techniques</legend>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="surface">Surface (m²) *</label>
+                    <input type="number" id="surface" name="surface" value="{{ prop.details.surface }}" required min="0.1" step="0.01">
+                </div>
+
+                <div class="form-group">
+                    <label for="landArea">Terrain (m²)</label>
+                    <input type="number" id="landArea" name="landArea" value="{{ prop.details.landArea }}" min="0" step="0.01">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="rooms">Pièces *</label>
+                    <input type="number" id="rooms" name="rooms" value="{{ prop.details.rooms }}" required min="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="bathrooms">Salles de bain *</label>
+                    <input type="number" id="bathrooms" name="bathrooms" value="{{ prop.details.bathrooms }}" required min="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="kitchens">Cuisines *</label>
+                    <input type="number" id="kitchens" name="kitchens" value="{{ prop.details.kitchens }}" required min="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="floors">Étages</label>
+                    <input type="number" id="floors" name="floors" value="{{ prop.details.floors }}" min="1">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="yearBuilt">Année de construction</label>
+                    <input type="number" id="yearBuilt" name="yearBuilt" value="{{ prop.details.yearBuilt }}" min="1900" max="2100">
+                </div>
+
+                <div class="form-group">
+                    <label for="condition">État *</label>
+                    <select id="condition" name="condition" required>
+                        {% for c in conditions %}
+                            <option value="{{ c }}" {% if prop.details.condition == c %}selected{% endif %}>{{ c }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>✨ Équipements</legend>
+            <div class="checkbox-group">
+                {% for feature in features %}
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="features" value="{{ feature }}" {% if feature in prop.features %}checked{% endif %}>
+                        {{ feature }}
+                    </label>
+                {% endfor %}
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>👤 Contact</legend>
+            
+            <div class="form-group">
+                <label for="contactName">Nom du contact *</label>
+                <input type="text" id="contactName" name="contactName" value="{{ prop.contact.name }}" required maxlength="200">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="contactEmail">Email *</label>
+                    <input type="email" id="contactEmail" name="contactEmail" value="{{ prop.contact.email }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactPhone">Téléphone *</label>
+                    <input type="tel" id="contactPhone" name="contactPhone" value="{{ prop.contact.phone }}" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="agentType">Type de contact *</label>
+                <select id="agentType" name="agentType" required>
+                    {% for a in agents %}
+                        <option value="{{ a }}" {% if prop.contact.agentType == a %}selected{% endif %}>{{ a }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>📸 Images du Bien</legend>
+            <div class="form-group">
+                <label for="images">Sélectionner des images</label>
+                <input type="file" id="images" name="images" multiple accept="image/*" class="file-input">
+                <small class="form-help">Formats acceptés: JPG, PNG, GIF. Taille maximale: 5MB par image.</small>
+                <div id="image-preview" class="image-preview"></div>
+                
+                {% if prop.images and prop.images|length > 0 %}
+                    <div class="current-images">
+                        <h4>Images actuelles:</h4>
+                        <div class="image-gallery">
+                            {% for image in prop.images %}
+                                <div class="image-item">
+                                    <img src="{{ url_for('static', filename='uploads/' + image.filename) }}" alt="Image du bien" class="thumbnail">
+                                    <button type="button" class="btn btn-danger btn-small" onclick="deleteImage('{{ prop.id }}', '{{ image.filename }}')">Supprimer</button>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </fieldset>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Mettre à jour</button>
+            <a href="{{ url_for('view_property', prop_id=prop.id) }}" class="btn btn-secondary">Annuler</a>
+        </div>
+    </form>
+</div>
+
+<script>
+    // Image preview functionality
+    document.getElementById('images').addEventListener('change', function(e) {
+        const preview = document.getElementById('image-preview');
+        preview.innerHTML = '';
+        
+        Array.from(e.target.files).forEach(file => {
+            if (file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.className = 'preview-image';
+                    img.style.maxWidth = '150px';
+                    img.style.maxHeight = '150px';
+                    img.style.margin = '5px';
+                    img.style.border = '1px solid #ddd';
+                    img.style.borderRadius = '4px';
+                    preview.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    });
+
+    // Delete image function
+    function deleteImage(propId, filename) {
+        if (confirm('Êtes-vous sûr de vouloir supprimer cette image ?')) {
+            fetch(`/delete_image/${propId}/${filename}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Image supprimée avec succès');
+                    location.reload();
+                } else {
+                    alert('Erreur lors de la suppression: ' + data.message);
+                }
+            })
+            .catch(error => {
+                alert('Erreur: ' + error);
+            });
+        }
+    }
+</script>
+{% endblock %}

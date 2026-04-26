@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Inscription Utilisateur - Portail Immobilier{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>📝 Inscription Utilisateur</h2>
+    <p>Créez votre compte pour accéder aux fonctionnalités utilisateur comme les favoris.</p>
+</div>
+
+<div class="form-container" style="max-width: 520px; margin: 0 auto 2rem auto;">
+    <form method="POST" class="property-form">
+        <div class="form-group">
+            <label for="username">Nom d'utilisateur</label>
+            <input type="text" id="username" name="username" required autocomplete="username" minlength="3">
+            <small class="form-help">Au moins 3 caractères</small>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required autocomplete="email">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Mot de passe</label>
+            <input type="password" id="password" name="password" required autocomplete="new-password" minlength="6">
+            <small class="form-help">Au moins 6 caractères</small>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">S'inscrire</button>
+            <a href="{{ url_for('user_login') }}" class="btn btn-secondary">Déjà un compte ? Se connecter</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

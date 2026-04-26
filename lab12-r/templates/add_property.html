@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+
+{% block title %}Ajouter un Bien - Portail Immobilier{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>➕ Ajouter un Nouveau Bien</h2>
+</div>
+
+<div class="form-container">
+    <form method="POST" enctype="multipart/form-data" class="property-form">
+        <fieldset>
+            <legend>📋 Informations Générales</legend>
+            
+            <div class="form-group">
+                <label for="title">Titre du bien *</label>
+                <input type="text" id="title" name="title" required maxlength="200" placeholder="Ex: Appartement 3 pièces">
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="4" placeholder="Décrivez le bien..."></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="type">Type de bien *</label>
+                    <select id="type" name="type" required>
+                        <option value="">-- Sélectionner --</option>
+                        {% for t in property_types %}
+                            <option value="{{ t }}">{{ t }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Statut *</label>
+                    <select id="status" name="status" required>
+                        <option value="">-- Sélectionner --</option>
+                        {% for s in statuses %}
+                            <option value="{{ s }}">{{ s }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>💰 Prix</legend>
+            <div class="form-group">
+                <label for="price">Prix (DZD) *</label>
+                <input type="number" id="price" name="price" required min="0" step="0.01" placeholder="1000000">
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>📍 Localisation</legend>
+            
+            <div class="form-group">
+                <label for="street">Rue *</label>
+                <input type="text" id="street" name="street" required maxlength="200">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="city">Ville *</label>
+                    <input type="text" id="city" name="city" required maxlength="100">
+                </div>
+
+                <div class="form-group">
+                    <label for="zipCode">Code Postal *</label>
+                    <input type="text" id="zipCode" name="zipCode" required maxlength="10">
+                </div>
+
+                <div class="form-group">
+                    <label for="province">Wilaya *</label>
+                    <input type="text" id="province" name="province" required maxlength="100">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="country">Pays</label>
+                <input type="text" id="country" name="country" value="Algérie" maxlength="100">
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>📐 Détails Techniques</legend>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="surface">Surface (m²) *</label>
+                    <input type="number" id="surface" name="surface" required min="0.1" step="0.01">
+                </div>
+
+                <div class="form-group">
+                    <label for="landArea">Terrain (m²)</label>
+                    <input type="number" id="landArea" name="landArea" min="0" step="0.01">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="rooms">Pièces *</label>
+                    <input type="number" id="rooms" name="rooms" required min="1" value="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="bathrooms">Salles de bain *</label>
+                    <input type="number" id="bathrooms" name="bathrooms" required min="1" value="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="kitchens">Cuisines *</label>
+                    <input type="number" id="kitchens" name="kitchens" required min="1" value="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="floors">Étages</label>
+                    <input type="number" id="floors" name="floors" min="1" value="1">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="yearBuilt">Année de construction</label>
+                    <input type="number" id="yearBuilt" name="yearBuilt" min="1900" max="2100">
+                </div>
+
+                <div class="form-group">
+                    <label for="condition">État *</label>
+                    <select id="condition" name="condition" required>
+                        <option value="">-- Sélectionner --</option>
+                        {% for c in conditions %}
+                            <option value="{{ c }}">{{ c }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>✨ Équipements</legend>
+            <div class="checkbox-group">
+                {% for feature in features %}
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="features" value="{{ feature }}">
+                        {{ feature }}
+                    </label>
+                {% endfor %}
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>👤 Contact</legend>
+            
+            <div class="form-group">
+                <label for="contactName">Nom du contact *</label>
+                <input type="text" id="contactName" name="contactName" required maxlength="200">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="contactEmail">Email *</label>
+                    <input type="email" id="contactEmail" name="contactEmail" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactPhone">Téléphone *</label>
+                    <input type="tel" id="contactPhone" name="contactPhone" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="agentType">Type de contact *</label>
+                <select id="agentType" name="agentType" required>
+                    <option value="">-- Sélectionner --</option>
+                    {% for a in agents %}
+                        <option value="{{ a }}">{{ a }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>📸 Images du Bien</legend>
+            <div class="form-group">
+                <label for="images">Sélectionner des images</label>
+                <input type="file" id="images" name="images" multiple accept="image/*" class="file-input">
+                <small class="form-help">Formats acceptés: JPG, PNG, GIF. Taille maximale: 5MB par image.</small>
+                <div id="image-preview" class="image-preview"></div>
+            </div>
+        </fieldset>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Ajouter le bien</button>
+            <a href="{{ url_for('admin_index') }}" class="btn btn-secondary">Annuler</a>
+        </div>
+    </form>
+</div>
+
+<div class="schema-info">
+    <h3>📋 Validation XSD</h3>
+    <p>Ce formulaire valide les données contre le schéma XSD. Tous les champs marqués (*) sont obligatoires.</p>
+    <a href="/api/schema" target="_blank" class="btn btn-small">Voir le schéma XSD</a>
+</div>
+
+<script>
+    // Image preview functionality
+    document.getElementById('images').addEventListener('change', function(e) {
+        const preview = document.getElementById('image-preview');
+        preview.innerHTML = '';
+        
+        Array.from(e.target.files).forEach(file => {
+            if (file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.className = 'preview-image';
+                    img.style.maxWidth = '150px';
+                    img.style.maxHeight = '150px';
+                    img.style.margin = '5px';
+                    img.style.border = '1px solid #ddd';
+                    img.style.borderRadius = '4px';
+                    preview.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    });
+</script>
+{% endblock %}

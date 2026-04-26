@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" 
+           elementFormDefault="qualified"
+           targetNamespace="http://realestate.lab12.edu/2026"
+           xmlns:re="http://realestate.lab12.edu/2026">
+
+    <xs:annotation>
+        <xs:documentation>
+            Lab 12 - Real Estate Property Management System
+            XSD Schema for Property Validation
+            Academic Year: 2025-2026
+        </xs:documentation>
+    </xs:annotation>
+
+    <!-- Root Element -->
+    <xs:element name="properties">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="property" type="re:PropertyType" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+        <xs:key name="propertyIdKey">
+            <xs:selector xpath="re:property"/>
+            <xs:field xpath="re:id"/>
+        </xs:key>
+    </xs:element>
+
+    <!-- Property Type -->
+    <xs:complexType name="PropertyType">
+        <xs:sequence>
+            <xs:element name="id" type="xs:string" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="title" type="xs:string" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="description" type="xs:string" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="type" type="re:PropertyTypeEnum" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="status" type="re:PropertyStatus" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="price" type="re:PriceType" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="location" type="re:LocationType" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="details" type="re:DetailsType" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="features" type="re:FeaturesType" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="contact" type="re:ContactType" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="dateAdded" type="xs:date" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="images" type="re:ImagesType" minOccurs="0" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Property Type Enumeration -->
+    <xs:simpleType name="PropertyTypeEnum">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Maison"/>
+            <xs:enumeration value="Appartement"/>
+            <xs:enumeration value="Villa"/>
+            <xs:enumeration value="Terrain"/>
+            <xs:enumeration value="Bureau"/>
+            <xs:enumeration value="Commerce"/>
+            <xs:enumeration value="Immeuble"/>
+            <xs:enumeration value="Studio"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Property Status -->
+    <xs:simpleType name="PropertyStatus">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="à vendre"/>
+            <xs:enumeration value="vendu"/>
+            <xs:enumeration value="à louer"/>
+            <xs:enumeration value="loué"/>
+            <xs:enumeration value="en construction"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Price Type -->
+    <xs:complexType name="PriceType">
+        <xs:sequence>
+            <xs:element name="amount" type="re:AmountType" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="currency" type="xs:string" minOccurs="1" maxOccurs="1" default="DZD"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Amount Type (positive number) -->
+    <xs:simpleType name="AmountType">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="0"/>
+            <xs:maxInclusive value="999999999.99"/>
+            <xs:fractionDigits value="2"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Location Type -->
+    <xs:complexType name="LocationType">
+        <xs:sequence>
+            <xs:element name="street" type="xs:string" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="city" type="xs:string" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="zipCode" type="xs:string" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="province" type="xs:string" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="country" type="xs:string" minOccurs="1" maxOccurs="1" default="Algérie"/>
+            <xs:element name="latitude" type="re:CoordinateType" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="longitude" type="re:CoordinateType" minOccurs="0" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Coordinate Type -->
+    <xs:simpleType name="CoordinateType">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="-180"/>
+            <xs:maxInclusive value="180"/>
+            <xs:fractionDigits value="6"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Details Type -->
+    <xs:complexType name="DetailsType">
+        <xs:sequence>
+            <xs:element name="surface" type="re:SurfaceType" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="landArea" type="re:SurfaceType" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="rooms" type="xs:positiveInteger" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="bathrooms" type="xs:positiveInteger" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="kitchens" type="xs:positiveInteger" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="floors" type="xs:positiveInteger" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="yearBuilt" type="xs:gYear" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="condition" type="re:ConditionType" minOccurs="1" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Surface Type (in square meters) -->
+    <xs:simpleType name="SurfaceType">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="0.1"/>
+            <xs:maxInclusive value="999999"/>
+            <xs:fractionDigits value="2"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Condition Type -->
+    <xs:simpleType name="ConditionType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Neuf"/>
+            <xs:enumeration value="Très bon"/>
+            <xs:enumeration value="Bon"/>
+            <xs:enumeration value="Moyen"/>
+            <xs:enumeration value="Rénové"/>
+            <xs:enumeration value="À rénover"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Features Type -->
+    <xs:complexType name="FeaturesType">
+        <xs:sequence>
+            <xs:element name="feature" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Contact Type -->
+    <xs:complexType name="ContactType">
+        <xs:sequence>
+            <xs:element name="name" type="xs:string" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="email" type="xs:string" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="phone" type="xs:string" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="agentType" type="re:AgentType" minOccurs="1" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Agent Type -->
+    <xs:simpleType name="AgentType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Propriétaire"/>
+            <xs:enumeration value="Agence"/>
+            <xs:enumeration value="Agent immobilier"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Images Type -->
+    <xs:complexType name="ImagesType">
+        <xs:sequence>
+            <xs:element name="image" type="xs:string" minOccurs="0" maxOccurs="10"/>
+        </xs:sequence>
+    </xs:complexType>
+
+</xs:schema>

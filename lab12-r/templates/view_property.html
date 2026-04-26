@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Détails du Bien - Portail Immobilier{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>{{ prop.title }}</h2>
+</div>
+
+<div class="property-detail-container">
+    <div class="property-detail">
+        <div class="detail-header">
+            <div>
+                <h3>{{ prop.title }}</h3>
+                <p class="location">📍 {{ prop.location.street }}, {{ prop.location.city }} {{ prop.location.zipCode }}</p>
+            </div>
+            <span class="status-badge status-{{ prop.status.replace(' ', '-').replace('/', '-') }}">
+                {{ prop.status }}
+            </span>
+        </div>
+
+        <div class="price-section">
+            <span class="big-price">{{ "{:,.0f}".format(prop.price.amount|float) }} DZD</span>
+            <span class="type-badge">{{ prop.type }}</span>
+        </div>
+
+        {% if prop.images and prop.images|length > 0 %}
+            <div class="image-gallery-section">
+                <h4>📸 Images du Bien</h4>
+                <div class="detail-slider auto-slider" data-interval="3200">
+                    {% for image in prop.images if image is mapping and image.get('filename') %}
+                        <img src="{{ url_for('static', filename='uploads/' + image.get('filename')) }}" alt="{{ image.get('alt', 'Image du bien') }}" class="detail-slide{% if loop.first %} active{% endif %}">
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="detail-grid">
+            <div class="detail-item">
+                <strong>📐 Surface</strong>
+                <span>{{ prop.details.surface }} m²</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>🚪 Pièces</strong>
+                <span>{{ prop.details.rooms }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>🛁 Salles de bain</strong>
+                <span>{{ prop.details.bathrooms }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>🍳 Cuisines</strong>
+                <span>{{ prop.details.kitchens }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>🏗️ Année de construction</strong>
+                <span>{{ prop.details.yearBuilt }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>⭐ État</strong>
+                <span>{{ prop.details.condition }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>🌍 Localisation</strong>
+                <span>{{ prop.location.city }}, {{ prop.location.province }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>📅 Ajouté le</strong>
+                <span>{{ prop.dateAdded }}</span>
+            </div>
+        </div>
+
+        {% if prop.description %}
+            <div class="detail-section">
+                <h4>Description</h4>
+                <p>{{ prop.description }}</p>
+            </div>
+        {% endif %}
+
+        {% if prop.features and prop.features|length > 0 %}
+            <div class="detail-section">
+                <h4>✨ Équipements</h4>
+                <div class="features-list">
+                    {% for feature in prop.features %}
+                        <span class="feature-badge">{{ feature }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="detail-section">
+            <h4>👤 Contact</h4>
+            <div class="contact-info">
+                <p><strong>Nom:</strong> {{ prop.contact.name }}</p>
+                <p><strong>Email:</strong> <a href="mailto:{{ prop.contact.email }}">{{ prop.contact.email }}</a></p>
+                <p><strong>Téléphone:</strong> <a href="tel:{{ prop.contact.phone }}">{{ prop.contact.phone }}</a></p>
+                <p><strong>Type:</strong> {{ prop.contact.agentType }}</p>
+            </div>
+        </div>
+
+        <div class="detail-actions">
+            <a href="{{ url_for('technical_sheet', prop_id=prop.id) }}" class="btn btn-success" target="_blank" title="Ouvre la fiche technique dans un nouvel onglet">📋 Fiche Technique</a>
+            <a href="{{ url_for('edit_property', prop_id=prop.id) }}" class="btn btn-secondary">Modifier</a>
+            <form method="POST" action="{{ url_for('delete_property', prop_id=prop.id) }}" style="display:inline;">
+                <button type="submit" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr?')">Supprimer</button>
+            </form>
+            <a href="{{ url_for('admin_index') }}" class="btn btn-primary">Retour</a>
+        </div>
+    </div>
+
+    <div class="xml-preview">
+        <h4>📡 Données XML</h4>
+        <div id="xml-preview" class="code-block"></div>
+    </div>
+</div>
+
+<script>
+    // Display property data structure
+    const propertyData = {{ prop|tojson }};
+    const xmlDisplay = document.getElementById('xml-preview');
+    xmlDisplay.textContent = JSON.stringify(propertyData, null, 2);
+</script>
+{% endblock %}

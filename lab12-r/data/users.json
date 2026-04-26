@@ -1,0 +1,16 @@
+{
+  "manel": {
+    "password": "8079a738dcb45cd940dba32503da59a3d63a66c67d3c977735464d5d1639c3da",
+    "email": "manel@gmail.com",
+    "created_at": "2026-04-25",
+    "favorites": []
+  },
+  "yousra": {
+    "password": "9c4f72ddc635c654fbdc659024f1f3a6fa035da3154f7ef11cc00b6cc2923d43",
+    "email": "yousman878@gmail.com",
+    "created_at": "2026-04-26",
+    "favorites": [
+      "4a1f9d20"
+    ]
+  }
+}

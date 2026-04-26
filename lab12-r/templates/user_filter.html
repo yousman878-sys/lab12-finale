@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Filtrer - Espace Utilisateur{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>🔽 {{ filter_name }}</h2>
+</div>
+
+<div class="filters">
+    <h3>Filtrer par:</h3>
+    <div class="filter-buttons">
+        <a href="{{ url_for('index') }}" class="btn-filter">Tous</a>
+        {% for status in ['à vendre', 'à louer', 'vendu', 'loué', 'en construction'] %}
+            <a href="{{ url_for('filter_status', status=status) }}" class="btn-filter">{{ status }}</a>
+        {% endfor %}
+    </div>
+    <div class="filter-buttons" style="margin-top: 0.5rem;">
+        {% for ptype in ['Maison', 'Appartement', 'Villa', 'Bureau', 'Terrain'] %}
+            <a href="{{ url_for('filter_type', prop_type=ptype) }}" class="btn-filter">{{ ptype }}</a>
+        {% endfor %}
+    </div>
+</div>
+
+{% if properties %}
+    <div class="properties-grid">
+        {% for prop in properties %}
+            <div class="property-card">
+                <div class="property-header">
+                    <div class="header-text">
+                        <h3>{{ prop.title }}</h3>
+                        <p class="location">📍 {{ prop.location.city }}</p>
+                    </div>
+                    <span class="status-badge status-{{ prop.status.replace(' ', '-').replace('/', '-') }}">
+                        {{ prop.status }}
+                    </span>
+                </div>
+
+                {% set valid_images = prop.images if prop.images else [] %}
+                {% if valid_images and valid_images|length > 0 %}
+                    <div class="property-cover auto-slider" data-interval="2800">
+                        {% for image in valid_images if image is mapping and image.get('filename') %}
+                            <img src="{{ url_for('static', filename='uploads/' + image.get('filename')) }}" alt="{{ image.get('alt', prop.title) }}" class="cover-slide{% if loop.first %} active{% endif %}">
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="property-cover property-cover-placeholder">📷 Aucune image</div>
+                {% endif %}
+
+                <div class="property-price">
+                    <span class="price">{{ "{:,.0f}".format(prop.price.amount|float) }} DZD</span>
+                    <span class="type-badge">{{ prop.type }}</span>
+                </div>
+
+                <div class="property-details">
+                    <div class="detail-item">
+                        <span class="icon">📐</span> {{ prop.details.surface }} m²
+                    </div>
+                    <div class="detail-item">
+                        <span class="icon">🚪</span> {{ prop.details.rooms }} pièces
+                    </div>
+                </div>
+
+                <div class="property-actions">
+                    <a href="{{ url_for('user_view_property', prop_id=prop.id) }}" class="btn btn-primary">Consulter</a>
+                    <form method="POST" action="{{ url_for('toggle_favorite', prop_id=prop.id) }}" style="display:inline;">
+                        {% if prop.id in favorite_ids %}
+                            <button type="submit" class="btn btn-favorite active">💔 Retirer</button>
+                        {% else %}
+                            <button type="submit" class="btn btn-favorite">❤️ Aimer</button>
+                        {% endif %}
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        <p>Aucun bien trouvé. <a href="{{ url_for('index') }}">Retour à la liste</a></p>
+    </div>
+{% endif %}
+{% endblock %}

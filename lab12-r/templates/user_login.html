@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Connexion Utilisateur - Portail Immobilier{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>🔐 Connexion Utilisateur</h2>
+    <p>Connectez-vous pour acceder aux fonctionnalites utilisateur comme les favoris.</p>
+</div>
+
+<div class="form-container" style="max-width: 520px; margin: 0 auto 2rem auto;">
+    <form method="POST" class="property-form">
+        <input type="hidden" name="next" value="{{ next_url }}">
+
+        <div class="form-group">
+            <label for="username">Nom d'utilisateur</label>
+            <input type="text" id="username" name="username" required autocomplete="username">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Mot de passe</label>
+            <input type="password" id="password" name="password" required autocomplete="current-password">
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Se connecter</button>
+            <a href="{{ url_for('user_register') }}" class="btn btn-secondary">Pas de compte ? S'inscrire</a>
+            <a href="{{ url_for('admin_login') }}" class="btn btn-secondary">Connexion admin</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

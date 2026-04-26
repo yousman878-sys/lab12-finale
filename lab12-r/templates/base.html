@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Portail Immobilier{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="{% if is_user_view %}user-view{% else %}admin-view{% endif %}">
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>🏠 Portail Immobilier</h1>
+                <p>Lab 12 - Gestion Immobilière</p>
+            </div>
+            <ul class="nav-links">
+                {% if is_user_view %}
+                    <li><a href="{{ url_for('index') }}">Accueil</a></li>
+                    <li class="category-filter">
+                        <select onchange="filterByCategory(this.value)">
+                            <option value="">Toutes les catégories</option>
+                            <option value="prix">Prix</option>
+                            <option value="Maison">Maison</option>
+                            <option value="Appartement">Appartement</option>
+                            <option value="Villa">Villa</option>
+                            <option value="Terrain">Terrain</option>
+                            <option value="Bureau">Bureau</option>
+                            <option value="Commerce">Commerce</option>
+                            <option value="Immeuble">Immeuble</option>
+                            <option value="Studio">Studio</option>
+                        </select>
+                    </li>
+                    {% if session.get('username') %}
+                        <li><a href="{{ url_for('user_favorites') }}">Favoris</a></li>
+                    {% endif %}
+                    <li><a href="{{ url_for('search') }}">Recherche</a></li>
+                    {% if not session.get('username') %}
+                        <li><a href="{{ url_for('user_register') }}">Inscription</a></li>
+                        <li><a href="{{ url_for('login_choice') }}">Connexion</a></li>
+                    {% else %}
+                        <li>Connecté: {{ session.get('username') }}</li>
+                        <li>
+                            <form method="POST" action="{{ url_for('user_logout') }}" class="nav-logout-form">
+                                <button type="submit" class="nav-logout-btn">Déconnexion</button>
+                            </form>
+                        </li>
+                    {% endif %}
+                    <li><button class="theme-toggle" onclick="toggleTheme()" id="theme-toggle">🌙</button></li>
+                {% else %}
+                    <li><a href="{{ url_for('admin_index') }}">Accueil</a></li>
+                    <li><a href="{{ url_for('add_property') }}">Ajouter</a></li>
+                    <li class="category-filter">
+                        <select onchange="filterByCategory(this.value)">
+                            <option value="">Toutes les catégories</option>
+                            <option value="prix">Prix</option>
+                            <option value="Maison">Maison</option>
+                            <option value="Appartement">Appartement</option>
+                            <option value="Villa">Villa</option>
+                            <option value="Terrain">Terrain</option>
+                            <option value="Bureau">Bureau</option>
+                            <option value="Commerce">Commerce</option>
+                            <option value="Immeuble">Immeuble</option>
+                            <option value="Studio">Studio</option>
+                        </select>
+                    </li>
+                    <li><a href="{{ url_for('stats') }}">Statistiques</a></li>
+                    <li><a href="/api/properties" target="_blank">API XML</a></li>
+                    <li><a href="{{ url_for('index') }}">Vue utilisateur</a></li>
+                    {% if session.get('is_admin') %}
+                        <li>
+                            <form method="POST" action="{{ url_for('admin_logout') }}" class="nav-logout-form">
+                                <button type="submit" class="nav-logout-btn">Deconnexion</button>
+                            </form>
+                        </li>
+                    {% endif %}
+                    <li><button class="theme-toggle" onclick="toggleTheme()" id="theme-toggle">🌙</button></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Lab 12 - Gestion Immobilière | Données Semi-Structurées avec Validation XSD</p>
+    </footer>
+
+    <div id="priceModal" class="modal" aria-hidden="true">
+        <div class="modal-content">
+            <span class="close" id="priceModalClose">&times;</span>
+            <h2>Filtrer par prix</h2>
+            <form id="priceFilterForm">
+                <div class="form-group">
+                    <label for="minPrice">Prix minimum (DZD)</label>
+                    <input type="number" id="minPrice" name="min_price" min="0" step="1000" placeholder="Ex: 5000000">
+                </div>
+                <div class="form-group">
+                    <label for="maxPrice">Prix maximum (DZD)</label>
+                    <input type="number" id="maxPrice" name="max_price" min="0" step="1000" placeholder="Ex: 20000000">
+                </div>
+                <button type="submit" class="btn btn-primary">Appliquer</button>
+            </form>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        // Theme toggle functionality
+        function toggleTheme() {
+            const html = document.documentElement;
+            const themeToggle = document.getElementById('theme-toggle');
+            
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.removeAttribute('data-theme');
+                themeToggle.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                themeToggle.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Load saved theme on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme');
+            const themeToggle = document.getElementById('theme-toggle');
+            
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                if (themeToggle) themeToggle.textContent = '☀️';
+            } else {
+                if (themeToggle) themeToggle.textContent = '🌙';
+            }
+        });
+
+        // Category filtering functionality
+        function filterByCategory(category) {
+            const isUserView = document.body.classList.contains('user-view');
+
+            if (!category) {
+                window.location.href = isUserView ? '{{ url_for('index') }}' : '{{ url_for('admin_index') }}';
+                return;
+            }
+
+            if (category === 'prix') {
+                const modal = document.getElementById('priceModal');
+                if (modal) {
+                    modal.style.display = 'block';
+                    modal.setAttribute('aria-hidden', 'false');
+                }
+                return;
+            }
+
+            window.location.href = `${isUserView ? '/user_filter' : '/filter'}?category=${encodeURIComponent(category)}`;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('priceModal');
+            const closeBtn = document.getElementById('priceModalClose');
+            const form = document.getElementById('priceFilterForm');
+
+            if (closeBtn && modal) {
+                closeBtn.addEventListener('click', function() {
+                    modal.style.display = 'none';
+                    modal.setAttribute('aria-hidden', 'true');
+                });
+            }
+
+            window.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                    modal.setAttribute('aria-hidden', 'true');
+                }
+            });
+
+            if (form) {
+                form.addEventListener('submit', function(event) {
+                    event.preventDefault();
+
+                    const minPrice = document.getElementById('minPrice').value;
+                    const maxPrice = document.getElementById('maxPrice').value;
+
+                    if (!minPrice && !maxPrice) {
+                        return;
+                    }
+
+                    const isUserView = document.body.classList.contains('user-view');
+                    const params = new URLSearchParams();
+                    if (minPrice) params.set('min_price', minPrice);
+                    if (maxPrice) params.set('max_price', maxPrice);
+
+                    window.location.href = `${isUserView ? '/user_filter' : '/filter'}?${params.toString()}`;
+                });
+            } else {
+                // no-op
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Détails du Bien - Espace Utilisateur{% endblock %}
+
+{% block content %}
+{% set location = prop.get('location', {}) %}
+{% set details = prop.get('details', {}) %}
+{% set contact = prop.get('contact', {}) %}
+{% set price = prop.get('price', {}) %}
+<div class="page-header">
+    <h2>{{ prop.get('title', 'Bien immobilier') }}</h2>
+</div>
+
+<div class="property-detail-container">
+    <div class="property-detail">
+        <div class="detail-header">
+            <div>
+                <h3>{{ prop.get('title', 'Bien immobilier') }}</h3>
+                <p class="location">📍 {{ location.get('street', '-') }}, {{ location.get('city', '-') }} {{ location.get('zipCode', '-') }}</p>
+            </div>
+            <span class="status-badge status-{{ prop.get('status', 'inconnu').replace(' ', '-').replace('/', '-') }}">
+                {{ prop.get('status', 'Inconnu') }}
+            </span>
+        </div>
+
+        <div class="price-section">
+            <span class="big-price">{{ "{:,.0f}".format(price.get('amount', 0)|float) }} DZD</span>
+            <span class="type-badge">{{ prop.get('type', 'N/A') }}</span>
+        </div>
+
+        {% if prop.images and prop.images|length > 0 %}
+            <div class="image-gallery-section">
+                <h4>📸 Images du Bien</h4>
+                <div class="detail-slider auto-slider" data-interval="3200">
+                    {% for image in prop.images if image is mapping and image.get('filename') %}
+                        <img src="{{ url_for('static', filename='uploads/' + image.get('filename', '')) }}" alt="{{ image.get('alt', 'Image du bien') }}" class="detail-slide{% if loop.first %} active{% endif %}">
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="detail-grid">
+            <div class="detail-item">
+                <strong>📐 Surface</strong>
+                <span>{{ details.get('surface', '-') }} m²</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>🚪 Pièces</strong>
+                <span>{{ details.get('rooms', '-') }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>🛁 Salles de bain</strong>
+                <span>{{ details.get('bathrooms', '-') }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>🍳 Cuisines</strong>
+                <span>{{ details.get('kitchens', '-') }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>🏗️ Année de construction</strong>
+                <span>{{ details.get('yearBuilt', '-') }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>⭐ État</strong>
+                <span>{{ details.get('condition', '-') }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>🌍 Localisation</strong>
+                <span>{{ location.get('city', '-') }}, {{ location.get('province', '-') }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>📅 Ajouté le</strong>
+                <span>{{ prop.get('dateAdded', '-') }}</span>
+            </div>
+        </div>
+
+        {% if prop.description %}
+            <div class="detail-section">
+                <h4>Description</h4>
+                <p>{{ prop.description }}</p>
+            </div>
+        {% endif %}
+
+        {% if prop.features and prop.features|length > 0 %}
+            <div class="detail-section">
+                <h4>✨ Équipements</h4>
+                <div class="features-list">
+                    {% for feature in prop.features %}
+                        <span class="feature-badge">{{ feature }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="detail-section">
+            <h4>👤 Contact</h4>
+            <div class="contact-info">
+                <p><strong>Nom:</strong> {{ contact.get('name', '-') }}</p>
+                <p><strong>Email:</strong> <a href="mailto:{{ contact.get('email', '') }}">{{ contact.get('email', '-') }}</a></p>
+                <p><strong>Téléphone:</strong> <a href="tel:{{ contact.get('phone', '') }}">{{ contact.get('phone', '-') }}</a></p>
+                <p><strong>Type:</strong> {{ contact.get('agentType', '-') }}</p>
+            </div>
+        </div>
+
+        <div class="detail-actions">
+            <a href="{{ url_for('technical_sheet', prop_id=prop.id) }}" class="btn btn-success" target="_blank" title="Ouvre la fiche technique dans un nouvel onglet">📋 Fiche Technique</a>
+            <form method="POST" action="{{ url_for('toggle_favorite', prop_id=prop.id) }}" style="display:inline;">
+                {% if prop.id in favorite_ids %}
+                    <button type="submit" class="btn btn-favorite active">💔 Retirer des favoris</button>
+                {% else %}
+                    <button type="submit" class="btn btn-favorite">❤️ Ajouter aux favoris</button>
+                {% endif %}
+            </form>
+            <a href="{{ url_for('index') }}" class="btn btn-primary">Retour</a>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
